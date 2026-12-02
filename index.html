@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="fp.png">
+<link rel="apple-touch-icon" href="fp.png">
 <title>年末調整 書き方チェック｜きょうパパ</title>
 <meta name="description" content="はい・いいえで答えるだけで、年末調整で書く書類と欄がわかる。令和8年分の子育て特例（生命保険料控除）にも対応。">
 <!-- Google Analytics -->
@@ -96,12 +98,14 @@ button{font:inherit;cursor:pointer}
 .hide{display:none!important}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.bot,.me{animation:none}.pg i{transition:none}}
+.av,.mini{overflow:hidden}
+.av img,.mini img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
 </style>
 </head>
 <body>
 <header>
 <div class="hd">
-<div class="av"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f2795a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+<div class="av"><img src="fp.png" alt="" width="44" height="44"></div>
 <div><b>きょうパパの年末調整チェック</b><small>令和8年分・子育て世帯向け</small></div>
 </div>
 <div class="pg"><i id="pg"></i></div>
@@ -113,7 +117,7 @@ button{font:inherit;cursor:pointer}
 <p>はい・いいえで答えるだけ。約2分で終わります</p>
 </div>
 <div id="done" class="hide">
-<div class="row" style="padding-top:16px"><div class="mini"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f2795a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div class="bot tip">おつかれさまでした！<br>あなたが書くところをまとめました。書き終えたらチェックしてね。</div></div>
+<div class="row" style="padding-top:16px"><div class="mini"><img src="fp.png" alt="" width="30" height="30"></div><div class="bot tip">おつかれさまでした！<br>あなたが書くところをまとめました。書き終えたらチェックしてね。</div></div>
 <button class="lnk" id="showChat" style="display:block;margin:8px auto 0">答えた内容を見る ▼</button>
 </div>
 <div id="chat" aria-live="polite"></div>
@@ -145,7 +149,7 @@ button{font:inherit;cursor:pointer}
 
 <div class="card hide" id="cta">
 <div class="row" style="align-items:flex-start">
-<div class="mini"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f2795a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div>
+<div class="mini"><img src="fp.png" alt="" width="30" height="30"></div>
 <div>
 <h2>その保険、今の家族に合っていますか？</h2>
 <p class="s" style="font-size:14px;margin:4px 0 0">控除証明書が手元にある今が、保険を見直すいちばんのタイミング。子育て世帯専門のFPが、払いすぎの保険料を無料でチェックします。</p>
@@ -223,7 +227,7 @@ function react(id){
   if(id==='life'&&v==='yes'&&u23())return '今年は23歳未満の子がいると、生命保険料控除が増えるかも！';
   return '';
 }
-const avatar='<div class="mini"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f2795a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>';
+const avatar='<div class="mini"><img src="fp.png" alt="" width="30" height="30"></div>';
 const bot=(t,s,c)=>`<div class="row">${avatar}<div class="bot ${c||''}">${t}${s?`<small>${s}</small>`:''}</div></div>`;
 function draw(){
   const v=vis(),q=cur();
